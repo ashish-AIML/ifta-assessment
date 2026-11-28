@@ -1,0 +1,9 @@
+# Thresholds used by DQ / anomaly rules. Business-owned: change here, not in code.
+max_km_per_day: 1300            # ~13 h on-duty driving limit x 100 km/h
+heavy_truck_l_per_100km: [25, 60]   # plausible band for a loaded Class 8 tractor
+max_single_fill_litres: 1400    # dual-tank tractor capacity assumption
+receipt_arithmetic_tolerance: 0.02
+distance_ratio_band: [0.67, 1.5]
+distance_abs_tolerance_km: 50
+long_trip_km: 400               # trips this long are expected to have a nearby fuel purchase
+fuel_match_window_days: 1

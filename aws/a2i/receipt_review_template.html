@@ -1,0 +1,18 @@
+<!-- Amazon A2I custom worker template: reviewer sees the receipt image beside the machine-extracted fields,
+     corrects anything wrong, or marks the receipt illegible. Output is converted into the same review
+     format as data/reviewed/fuel_invoices_review.json by aws/a2i/a2i_to_review.py -->
+<script src="https://assets.crowd.aws/crowd-html-elements.js"></script>
+<crowd-form>
+  <div style="display:flex;gap:24px">
+    <div style="flex:1"><img src="{{ task.input.image_url | grant_read_access }}" style="max-width:100%;border:1px solid #ccc"/></div>
+    <div style="flex:1">
+      <h3>Check every value against the receipt. Correct it if wrong; leave blank if not printed.</h3>
+      {% for f in task.input.fields %}
+        <p><strong>{{ f.name }}</strong> (machine read: "{{ f.machine_value }}", confidence {{ f.confidence }})<br/>
+        <crowd-input name="{{ f.name }}" value="{{ f.machine_value }}"></crowd-input></p>
+      {% endfor %}
+      <crowd-checkbox name="illegible">Receipt is too damaged to read reliably</crowd-checkbox>
+      <crowd-text-area name="notes" placeholder="Anything unusual about this document (duplicate, altered, cut off ...)"></crowd-text-area>
+    </div>
+  </div>
+</crowd-form>

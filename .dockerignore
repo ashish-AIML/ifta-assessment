@@ -1,0 +1,12 @@
+# Only pyproject.toml, src/ and aws/lambda/ are needed to build the extractor image.
+.venv
+**/__pycache__
+*.pyc
+build
+dist
+lake*
+data
+docs
+notebooks
+tests
+aws/cloudformation/packaged.yaml

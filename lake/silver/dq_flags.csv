@@ -1,0 +1,298 @@
+record_id,record_type,rule_id,category,severity,field,observed,expected,explanation,issue_origin
+605ebc1cce58f6bd,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+605ebc1cce58f6bd,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+fbc623edc7eb74fc,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+ac0bb18cad35cf43,trip,C1_AMBIGUOUS_DATE_RESOLVED,CONFLICT,INFO,trip_date,03-06-2016,2016-06-03,Ambiguous text date resolved using a same-city fuel receipt (see conflict_log).,CONTEXT
+ac0bb18cad35cf43,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+ac0bb18cad35cf43,trip,I5_DISTANCE_VS_ROUTE,INCONSISTENT_DISTANCE,MEDIUM,distance_km,575 km,~900 km (approx. road distance),Reported distance is 0.6x the approximate road distance Edmonton -> Kelowna.,DOCUMENT
+27cc288e98fd8e47,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+27cc288e98fd8e47,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,Lankey -> Burnaby,langley -> burnaby,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+5bf4140b27a0ee2c,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+5bf4140b27a0ee2c,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+69204b7d666a34b3,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+f160cfd04a4dd07e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+97c019c327f19410,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+97c019c327f19410,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+86e96cb43bf7d113,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+86e96cb43bf7d113,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+78dbaef31e8fef70,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+62d3c31147bb8833,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+62d3c31147bb8833,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+62d3c31147bb8833,trip,I1_ODOMETER_VS_DISTANCE,INCONSISTENT_DISTANCE,HIGH,distance_km,reported 1625 km,end-start = 625 km,Odometer readings imply 625 km but 1625 km was reported (difference +1000 km).,DOCUMENT
+62d3c31147bb8833,trip,C2_DERIVED_ODOMETER,CONFLICT,MEDIUM,end_odometer,=106212+625,an observed odometer reading,"End odometer is a spreadsheet formula (=106212+625) - calculated from the claimed distance, not read from the vehicle. It cannot corroborate the distance.",DOCUMENT
+3572f94144b44c6c,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c2e5977a96f543c7,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+c2e5977a96f543c7,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c2e5977a96f543c7,trip,C2_DERIVED_ODOMETER,CONFLICT,MEDIUM,end_odometer,=C14+E14,an observed odometer reading,"End odometer is a spreadsheet formula (=C14+E14) - calculated from the claimed distance, not read from the vehicle. It cannot corroborate the distance.",DOCUMENT
+fd96a1e28f935c32,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+fd96a1e28f935c32,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+fd96a1e28f935c32,trip,C2_DERIVED_ODOMETER,CONFLICT,MEDIUM,end_odometer,=C15+1144,an observed odometer reading,"End odometer is a spreadsheet formula (=C15+1144) - calculated from the claimed distance, not read from the vehicle. It cannot corroborate the distance.",DOCUMENT
+76c32c830f3af1e3,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+76c32c830f3af1e3,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+76c32c830f3af1e3,trip,C2_DERIVED_ODOMETER,CONFLICT,MEDIUM,end_odometer,=C16+659,an observed odometer reading,"End odometer is a spreadsheet formula (=C16+659) - calculated from the claimed distance, not read from the vehicle. It cannot corroborate the distance.",DOCUMENT
+1bf0696706496840,trip,M1_MISSING_DATE,MISSING,MEDIUM,trip_date,,a date,"Trip has no date, so it cannot be placed in a reporting quarter or matched to fuel purchases.",DOCUMENT
+1bf0696706496840,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+1bf0696706496840,trip,C2_DERIVED_ODOMETER,CONFLICT,MEDIUM,end_odometer,=C17+566,an observed odometer reading,"End odometer is a spreadsheet formula (=C17+566) - calculated from the claimed distance, not read from the vehicle. It cannot corroborate the distance.",DOCUMENT
+0c635417b8acb2ee,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+0c635417b8acb2ee,trip,I6_KM_PER_DAY,INCONSISTENT_DISTANCE,HIGH,distance_km,3250 km in one day,<= 1300 km/day,3250 km recorded on a single date exceeds what one driver can legally drive in a day (~1300 km).,DOCUMENT
+34c1d3870979a895,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+371c355f320507a0,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+371c355f320507a0,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,Burnaby -> Lankey,burnaby -> langley,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+371c355f320507a0,trip,I5_DISTANCE_VS_ROUTE,INCONSISTENT_DISTANCE,MEDIUM,distance_km,85 km,~25 km (approx. road distance),Reported distance is 3.4x the approximate road distance Burnaby -> Langley.,DOCUMENT
+6dd1042dce241f6c,trip,C1_AMBIGUOUS_DATE_RESOLVED,CONFLICT,LOW,trip_date,10-08-2022,2022-08-10,Ambiguous text date resolved using a same-city fuel receipt (see conflict_log).,CONTEXT
+6dd1042dce241f6c,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+6dd1042dce241f6c,trip,I1_ODOMETER_VS_DISTANCE,INCONSISTENT_DISTANCE,HIGH,distance_km,reported 450 km,end-start = 498 km,Odometer readings imply 498 km but 450 km was reported (difference -48 km).,DOCUMENT
+6dd1042dce241f6c,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Brooks -> Edmanton, AB",brooks -> edmonton,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+83338cb0be38d9fd,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+83338cb0be38d9fd,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Consart, AB -> Kamloops, BC",consort -> kamloops,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+55fd139bded5232a,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+34de31724860105d,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+b83b339cd53186ab,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+cbf77377ff2504c3,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+8efcd099536b8218,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+8efcd099536b8218,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Nisku, AB",fort st. john -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+b66857a3be118de2,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+b66857a3be118de2,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+18db61ec04b0c04d,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+18db61ec04b0c04d,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+f6ac1fed6ce980a8,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+f6ac1fed6ce980a8,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+0a9426ff4deba40a,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+87ee6fbe4b8d890b,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+dfae3c3a0597e1ab,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+4ba4e3b2937583cc,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+29dc88a333446436,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+48d509474c13c0e7,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+f7fa3cb7fbdf0f37,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+fc82f5a958f02141,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+255116568a1d48c4,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+255116568a1d48c4,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Barrier to Lacombe -> Nisku, AB",barriere > lacombe -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+16eef1ae6ea6943f,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+64519f2c52e33894,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+0b6cd1e5b99cd922,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+98fbf7a496caef49,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+98fbf7a496caef49,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+98fbf7a496caef49,trip,C5_HANDWRITTEN_ADDITION,CONFLICT,MEDIUM,fuel,AB fuel 963 is handwritten (not typed like the rest of the row),typed entry,A value on an otherwise typed log was added by hand - possible after-the-fact alteration.,DOCUMENT
+f01b2a8dd03bd58e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+f01b2a8dd03bd58e,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Clairmont to FSJ, BC -> Nisku, AB",clairmont > fort st. john -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+cdf4e50be3408545,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+1c66ecd9f0e27d16,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+3ed8cdcbe6c380b3,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+3ed8cdcbe6c380b3,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+1ddcde544707e3e5,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+bdfefb4b7d81b75e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+b3ea3a83d20676c2,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+0590f0be8f6da55a,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+12ea2e1695f8368f,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+d2ee4451b00b78fd,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+d2ee4451b00b78fd,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+042d2ae5e8730171,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+042d2ae5e8730171,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Nisku, AB",fort st. john -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+f8f6a345dc9108d5,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+41b09d44ffc6ab2e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+41b09d44ffc6ab2e,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Chetwynd to PG, BC -> Nisku, AB",chetwynd > prince george -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+41b09d44ffc6ab2e,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+55d38f61d3dc3723,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+55d38f61d3dc3723,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+59182a4ebe21a0f8,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+59182a4ebe21a0f8,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+2c7c293a84ef0ace,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+a0bb995ef32e49e9,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+a0bb995ef32e49e9,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Hinton to GP, AB -> Nisku, AB",hinton > grande prairie -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+33ab9b91f4d16a17,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+0d7b57677d367ef1,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+0d7b57677d367ef1,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+700cb5b6c72f157e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+700cb5b6c72f157e,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Nisku to Fox Creek",fort st. john -> nisku > fox creek,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+c7d5ee1ccd1fd2f0,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c7d5ee1ccd1fd2f0,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+49eb2c3b4cc65aa2,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+5807a401ca988192,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+509df1ce55f9be98,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+3cb5fc3660504694,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c44c9ed0c0b53a21,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+a845c40e870f809d,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+f32658cfc8904a30,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+0a18fbb727426fc9,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+10fe47d91b1df6d0,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+a7ca968be70c9d3c,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+59b9eb7d487228ea,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+334d72f980f2e199,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+334d72f980f2e199,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+23b0386fb2329271,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+89ce33c8d899f4d7,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+89ce33c8d899f4d7,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,Clairmont to Edm. -> Edm. to Clairmont,clairmont > edmonton -> edmonton > clairmont,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+443b92b10158fd7b,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+443b92b10158fd7b,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,Clairmont to Edm. -> Edm. to Clairmont,clairmont > edmonton -> edmonton > clairmont,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+bd7d66ab930a4139,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+bd7d66ab930a4139,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Clairmont to Edm. -> Nisku, AB",clairmont > edmonton -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+222f8313ff2a8e2f,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+222f8313ff2a8e2f,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+4b76572f27cae700,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+4b76572f27cae700,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+ab2d5433bd6ecfa8,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+b47d9a61f89c7cfb,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+b47d9a61f89c7cfb,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+6a86b0080fa37abd,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+373fc2eb8305b25d,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+373fc2eb8305b25d,trip,C5_HANDWRITTEN_ADDITION,CONFLICT,MEDIUM,fuel,AB fuel 550 is handwritten,typed entry,A value on an otherwise typed log was added by hand - possible after-the-fact alteration.,DOCUMENT
+d34d6ab2f64542bc,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+d34d6ab2f64542bc,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Nisku, AB",fort st. john -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+d34d6ab2f64542bc,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+6c670648e1cfba19,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+6c670648e1cfba19,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+4455543868794759,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+b4b52b82bd41200f,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+f53e6bdb9d10186c,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+8f5e4b655a5d80ec,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+8f5e4b655a5d80ec,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+6f5de8325c260769,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+6f5de8325c260769,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Nisku, AB",fort st. john -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+e888acef18e6d0bc,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+bc9aead3f366a522,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+29686439f1765d34,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+29686439f1765d34,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+503ec325c010e99e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+503ec325c010e99e,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Nisku to Calgary",fort st. john -> nisku > calgary,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+706b68cb8f0b117b,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+2dca37200f47b3f6,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+2dca37200f47b3f6,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+388f08979af5439e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+0ad3347108eed589,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+22f8e3611d75d04b,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+73caf8b54146191f,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+63a813bd6d231d62,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+52ad108a967b5345,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+bf4acb2e5a0335fb,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+bf4acb2e5a0335fb,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+73a3c9d58f4f54a7,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+0d92742d384024f1,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+e6cf24e7354d2fe8,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+e6cf24e7354d2fe8,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+c22a7ed5938b0b29,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c22a7ed5938b0b29,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Red Deer to Nisku",fort st. john -> red deer > nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+b3a10e176a851f09,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c31c39ecdeceb1a9,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c31c39ecdeceb1a9,trip,C5_HANDWRITTEN_ADDITION,CONFLICT,MEDIUM,fuel,BC fuel 345 is handwritten,typed entry,A value on an otherwise typed log was added by hand - possible after-the-fact alteration.,DOCUMENT
+cffea339208c4bcb,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+15e4ba4592d56b8d,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c1707968fee32bda,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c1707968fee32bda,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+bf7e4f3ac5f29ad1,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+bf7e4f3ac5f29ad1,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Nisku, AB",fort st. john -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+cc5ffa0ebbc69426,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+cc5ffa0ebbc69426,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+d202931aee78aba1,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+d202931aee78aba1,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort St. Jhon, BC -> Nisku, AB",fort st. john -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+d1ac7087d955de80,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+d969a0bc5c45a87c,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+901469f02120e3d7,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+6440d889473e717b,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+792dede6cc4a87bb,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+a60c5abc9a2e1c57,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+d374f4aad6bdbf18,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+4674a99f730263fd,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+8b57afcd6c5722a7,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+5138fe9ab2ae1263,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+3513a7af37a4900f,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+dcc9e079bcd8b4f7,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+972b55c872f832b9,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+16eda53233d5be52,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+9806e51ace75e516,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+815dd4fd3ecc5b7c,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+1c1a8bfd8a9e012f,trip,D1_DUPLICATE_PAGE,DUPLICATE,HIGH,page,page 6.0,unique page (same rows as page 5.0),Page 6.0 is a second scan of page 5.0. Counting both would double the January km and fuel. Excluded from totals; kept for traceability.,DOCUMENT
+46f19ebc8bb859aa,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+52e8536dba560a62,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+52e8536dba560a62,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku to Fort Sask, -> Nisku, AB",nisku > fort saskatchewan -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+52e8536dba560a62,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+7d737be48a3dd794,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+e9da7cc001fc9eb9,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+e9da7cc001fc9eb9,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku, AB -> Fort St. Jhon, BC",nisku -> fort st. john,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+fc33d0f44c96d93e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+fc33d0f44c96d93e,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Fort st jhon to Nisku -> whitecourt, AB",fort st. john > nisku -> whitecourt,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+21546c58169f3380,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+21546c58169f3380,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Whitecourt to GP, AB -> Nisku to Valleyview",whitecourt > grande prairie -> nisku > valleyview,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+21546c58169f3380,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,2,0,2 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+cde050d0205640dd,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+1bc011d229f43249,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+1bc011d229f43249,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,2,0,2 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+4cc680374490995e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+82c4388ab55c62f5,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+82c4388ab55c62f5,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku to Fort Sask, -> Nisku, AB",nisku > fort saskatchewan -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+fd9a629c2fd4b44a,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+9a96ff8fbc4fc149,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c409ba6de83a2d8b,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+c409ba6de83a2d8b,trip,E3_PLACE_NAME_CORRECTED,EXTRACTION,INFO,origin/destination,"Nisku to GP, AB -> Nisku, AB",nisku > grande prairie -> nisku,Place name normalised (spelling/abbreviation). Raw text retained.,EXTRACTION
+c409ba6de83a2d8b,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+a0a9aa0fa96fd012,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+9005f627155709b8,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+036063e59878300b,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+1bad5a4dd9de76fc,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+ed2fca5d02db2f0c,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+667f0395f085cda6,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+1e8e353ccb990b6e,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+1e8e353ccb990b6e,trip,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) differed from the human-reviewed value; reviewed value used.,EXTRACTION
+bf4e6569946ae435,trip,M3_NO_VEHICLE_ID,MISSING,INFO,vehicle_id,,VIN / unit number,No VIN or unit number on the log; IFTA records must identify the vehicle.,CONTEXT
+3ed8cdcbe6c380b3,trip,I2_JURISDICTION_SUM,INCONSISTENT_DISTANCE,HIGH,jurisdiction_km,sum of jurisdictions = 550 km,total = 500 km,Jurisdiction km add up to 550 but the trip total is 500 (+50 km).,DOCUMENT
+4455543868794759,trip,I7_JURISDICTION_NOT_ON_ROUTE,INCONSISTENT_DISTANCE,HIGH,BC_km,130 km in BC,route provinces ['AB'],"130 km allocated to BC, but the logged route (Grande Prairie, AB -> Nisku, AB) does not pass through BC.",DOCUMENT
+388f08979af5439e,trip,I2_JURISDICTION_SUM,INCONSISTENT_DISTANCE,HIGH,jurisdiction_km,sum of jurisdictions = 800 km,total = 850 km,Jurisdiction km add up to 800 but the trip total is 850 (-50 km).,DOCUMENT
+d202931aee78aba1,trip,I2_JURISDICTION_SUM,INCONSISTENT_DISTANCE,HIGH,jurisdiction_km,sum of jurisdictions = 800 km,total = 850 km,Jurisdiction km add up to 800 but the trip total is 850 (-50 km).,DOCUMENT
+46f19ebc8bb859aa,trip,I2_JURISDICTION_SUM,INCONSISTENT_DISTANCE,HIGH,jurisdiction_km,sum of jurisdictions = 80 km,total = 530 km,Jurisdiction km add up to 80 but the trip total is 530 (-450 km). A jurisdiction column appears to be blank.,DOCUMENT
+d34d6ab2f64542bc,trip,I4_LOCATION_DISCONTINUITY,INCONSISTENT_DISTANCE,LOW,origin,"Fort St. Jhon, BC","previous destination Grande Prairie, AB","Trip starts in Fort St. Jhon, BC but the previous trip ended in Grande Prairie, AB, yet the odometer is continuous - the repositioning distance is not logged anywhere.",DOCUMENT
+4455543868794759,trip,I4_LOCATION_DISCONTINUITY,INCONSISTENT_DISTANCE,LOW,origin,"Grande Prairie, AB","previous destination Fort St. Jhon, BC","Trip starts in Grande Prairie, AB but the previous trip ended in Fort St. Jhon, BC, yet the odometer is continuous - the repositioning distance is not logged anywhere.",DOCUMENT
+bc9aead3f366a522,trip,I4_LOCATION_DISCONTINUITY,INCONSISTENT_DISTANCE,LOW,origin,"Grande Prairie, AB","previous destination Valleyview, AB","Trip starts in Grande Prairie, AB but the previous trip ended in Valleyview, AB, yet the odometer is continuous - the repositioning distance is not logged anywhere.",DOCUMENT
+1c66ecd9f0e27d16,trip,I4_LOCATION_DISCONTINUITY,INCONSISTENT_DISTANCE,LOW,origin,nisku to grande prairie,"previous destination Jasper, AB","Trip starts in nisku to grande prairie but the previous trip ended in Jasper, AB, yet the odometer is continuous - the repositioning distance is not logged anywhere.",DOCUMENT
+8efcd099536b8218,trip,I4_LOCATION_DISCONTINUITY,INCONSISTENT_DISTANCE,LOW,origin,"Fort St. Jhon, BC","previous destination Dawson Creek, BC","Trip starts in Fort St. Jhon, BC but the previous trip ended in Dawson Creek, BC, yet the odometer is continuous - the repositioning distance is not logged anywhere.",DOCUMENT
+cde050d0205640dd,trip,I4_LOCATION_DISCONTINUITY,INCONSISTENT_DISTANCE,LOW,origin,"Chetwynd, BC",previous destination Nisku to Valleyview,"Trip starts in Chetwynd, BC but the previous trip ended in Nisku to Valleyview, yet the odometer is continuous - the repositioning distance is not logged anywhere.",DOCUMENT
+667f0395f085cda6,trip,I4_LOCATION_DISCONTINUITY,INCONSISTENT_DISTANCE,LOW,origin,"coldstream, BC","previous destination Kamloops, BC","Trip starts in coldstream, BC but the previous trip ended in Kamloops, BC, yet the odometer is continuous - the repositioning distance is not logged anywhere.",DOCUMENT
+27cc288e98fd8e47,trip,D2_DUPLICATE_ODOMETER,DUPLICATE,HIGH,start/end_odometer,41908-41938 on 2020-08-23,unique odometer readings,"Identical odometer readings to another trip (Langley -> Burnaby, 2016-05-04, commercial_driving_log_ifta_odo!A19:F19). One vehicle cannot record the same odometer twice on different dates.",DOCUMENT
+34c1d3870979a895,trip,D2_DUPLICATE_ODOMETER,DUPLICATE,HIGH,start/end_odometer,41908-41938 on 2016-05-04,unique odometer readings,"Identical odometer readings to another trip (Lankey -> Burnaby, 2020-08-23, commercial_driving_log_ifta_odo!A5:F5). One vehicle cannot record the same odometer twice on different dates.",DOCUMENT
+62d3c31147bb8833,trip,I3_ODOMETER_GAP,INCONSISTENT_DISTANCE,MEDIUM,start_odometer,106212.0,105510.0,702 km between the end of Regina->Winnipeg and the start of this trip is not logged (same odometer series).,DOCUMENT
+c2e5977a96f543c7,trip,I3_ODOMETER_GAP,INCONSISTENT_DISTANCE,MEDIUM,start_odometer,107470.0,106837.0,633 km between the end of Thunder Bay->Kingston and the start of this trip is not logged (same odometer series).,DOCUMENT
+25324ffd2e6bd1c9,fuel,D3_DUPLICATE_RECEIPT_SIGNATURE,DUPLICATE,HIGH,litres/price/total,29.23 L @ 1.129 = 33.0,unique transaction,"Same litres, unit price and total as Shell Canada Langley 2016-05-04 (word/media/image7.jpeg) - different date/location. Probability of a coincidental exact match is very low; possible re-used or altered receipt.",DOCUMENT
+5b1f9012a4e7565e,fuel,D3_DUPLICATE_RECEIPT_SIGNATURE,DUPLICATE,HIGH,litres/price/total,29.23 L @ 1.129 = 33.0,unique transaction,"Same litres, unit price and total as SShell Canada Lankey 2020-08-23 (word/media/image5.png) - different date/location. Probability of a coincidental exact match is very low; possible re-used or altered receipt.",DOCUMENT
+f2749bf54b082955,fuel,M2_MISSING_FUEL_FIELD,MISSING,LOW,total_cost,,a value,Cardlock receipt with no price/total - tax paid cannot be verified from this document.,DOCUMENT
+a1e27170d83b4156,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,UNLEADED,diesel,"UNLEADED gasoline (35.313 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+1ce8a8a5a9f4ec37,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,REGULAR,diesel,"REGULAR gasoline (18.416 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+1ce8a8a5a9f4ec37,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) corrected by human review.,EXTRACTION
+f5dc994a5819dc51,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,REGULAR,diesel,"REGULAR gasoline (94.399 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+f5dc994a5819dc51,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,2,0,2 OCR value(s) corrected by human review.,EXTRACTION
+25324ffd2e6bd1c9,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,BRONZE,diesel,"BRONZE gasoline (29.23 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+25324ffd2e6bd1c9,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) corrected by human review.,EXTRACTION
+25324ffd2e6bd1c9,fuel,C6_DOCUMENT_IRREGULARITIES,CONFLICT,HIGH,document,SShell Canada,consistent vendor details,"Vendor name, street, city, unit of measure, phone area code and postal code contain errors that genuine point-of-sale printers do not make; document is digitally typeset rather than a photo/scan.",DOCUMENT
+73ea4b76c8e4a3e7,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,REGULAR,diesel,"REGULAR gasoline (47.208 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+73ea4b76c8e4a3e7,fuel,D4_PRINTED_DUPLICATE,DUPLICATE,LOW,document,*** DUPLICATE ***,original,Receipt is a reprinted duplicate copy; confirm the original was not also claimed.,DOCUMENT
+5b1f9012a4e7565e,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,BRONZE,diesel,"BRONZE gasoline (29.23 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+f354f4a69db5be1b,fuel,M2_MISSING_FUEL_FIELD,MISSING,LOW,total_cost,,a value,Cardlock receipt with no price/total - tax paid cannot be verified from this document.,DOCUMENT
+254f16665467bf81,fuel,M2_MISSING_FUEL_FIELD,MISSING,HIGH,litres,,a value,Receipt has no readable litres; it cannot support an IFTA fuel credit.,DOCUMENT
+254f16665467bf81,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,BRONZE,diesel,"BRONZE gasoline (litres not shown) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+49d3e8dce0d2eafc,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,REGULAR,diesel,"REGULAR gasoline (46.445 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+49d3e8dce0d2eafc,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) corrected by human review.,EXTRACTION
+afc043c5a3fdfe81,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,PLUS,diesel,"PLUS gasoline (46.39 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+afc043c5a3fdfe81,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) corrected by human review.,EXTRACTION
+c8d5890a72da094c,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,REGULAR,diesel,"REGULAR gasoline (28.763 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+c8d5890a72da094c,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,2,0,2 OCR value(s) corrected by human review.,EXTRACTION
+87d445f3cfa083ba,fuel,M2_MISSING_FUEL_FIELD,MISSING,HIGH,txn_date,,a value,Receipt has no readable txn_date; it cannot support an IFTA fuel credit.,EXTRACTION
+87d445f3cfa083ba,fuel,M2_MISSING_FUEL_FIELD,MISSING,LOW,total_cost,,a value,Cardlock receipt with no price/total - tax paid cannot be verified from this document.,DOCUMENT
+87d445f3cfa083ba,fuel,E2_LOW_CONFIDENCE,EXTRACTION,MEDIUM,record,0.415,>= 0.60,Receipt is largely illegible - values below the confidence threshold.,EXTRACTION
+a6d7ba2a9073d279,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) corrected by human review.,EXTRACTION
+98839fa2704a4fc8,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) corrected by human review.,EXTRACTION
+debd77afcf21d33b,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) corrected by human review.,EXTRACTION
+fd8390b61930cc0d,fuel,F2_FUEL_TYPE_NOT_DIESEL,IMPLAUSIBLE_FUEL,MEDIUM,fuel_type,REGULAR,diesel,"REGULAR gasoline (68.15 L) - consistent with a light vehicle, not an IFTA-qualified diesel truck. Personal-use fuel must not be claimed.",DOCUMENT
+fd8390b61930cc0d,fuel,E1_OCR_CORRECTED,EXTRACTION,INFO,multiple,1,0,1 OCR value(s) corrected by human review.,EXTRACTION
+ac0bb18cad35cf43,trip,F4_TRIP_FUEL_RATIO,IMPLAUSIBLE_FUEL,INFO,receipt_l_per_100km,8.1 L/100 km,25-60 L/100 km,"REVIEW CONTEXT (receipt link not vehicle-verified, no risk points): Receipts linked to the trip cover 46 L for 575 km (8.1 L/100 km) - outside the 25-60 L/100 km band, so fuel and distance evidence do not support each other.",CONTEXT
+0c635417b8acb2ee,trip,F4_TRIP_FUEL_RATIO,IMPLAUSIBLE_FUEL,INFO,receipt_l_per_100km,1.4 L/100 km,25-60 L/100 km,"REVIEW CONTEXT (receipt link not vehicle-verified, no risk points): Receipts linked to the trip cover 46 L for 3250 km (1.4 L/100 km) - outside the 25-60 L/100 km band, so fuel and distance evidence do not support each other.",CONTEXT
+a6d7ba2a9073d279,fuel,F6_FUEL_WITHOUT_TRIP,IMPLAUSIBLE_FUEL,MEDIUM,txn_date,2022-09-09,a logged trip within +/-1 day,564.03 L purchased in Wainwright on 2022-09-09 but no trip is logged around that date - fuel claimed without supporting distance.,CONTEXT
+98839fa2704a4fc8,fuel,F6_FUEL_WITHOUT_TRIP,IMPLAUSIBLE_FUEL,MEDIUM,txn_date,2022-09-17,a logged trip within +/-1 day,101.1 L purchased in Vermilion on 2022-09-17 but no trip is logged around that date - fuel claimed without supporting distance.,CONTEXT
+debd77afcf21d33b,fuel,F6_FUEL_WITHOUT_TRIP,IMPLAUSIBLE_FUEL,MEDIUM,txn_date,2022-09-16,a logged trip within +/-1 day,524.0 L purchased in Wainwright on 2022-09-16 but no trip is logged around that date - fuel claimed without supporting distance.,CONTEXT
+fd8390b61930cc0d,fuel,F6_FUEL_WITHOUT_TRIP,IMPLAUSIBLE_FUEL,MEDIUM,txn_date,2022-09-23,a logged trip within +/-1 day,68.15 L purchased in Vermilion on 2022-09-23 but no trip is logged around that date - fuel claimed without supporting distance.,CONTEXT
+27cc288e98fd8e47,trip,X1_LINKED_DUPLICATE_EVIDENCE,DUPLICATE,INFO,trip+receipt,trip 27cc288e98fd8e47 <-> receipt 25324ffd2e6bd1c9 (CITY_DATE),independent evidence,"REVIEW CONTEXT (CITY_DATE link, vehicle not verified, no risk points): This trip and its matching receipt BOTH repeat another trip+receipt pair (same odometer readings, same litres/price/total). This is the LATER pair - the likelier re-use of the earlier evidence.",CONTEXT
+25324ffd2e6bd1c9,fuel,X1_LINKED_DUPLICATE_EVIDENCE,DUPLICATE,INFO,trip+receipt,trip 27cc288e98fd8e47 <-> receipt 25324ffd2e6bd1c9 (CITY_DATE),independent evidence,"REVIEW CONTEXT (CITY_DATE link, vehicle not verified, no risk points): This trip and its matching receipt BOTH repeat another trip+receipt pair (same odometer readings, same litres/price/total). This is the LATER pair - the likelier re-use of the earlier evidence.",CONTEXT
+34c1d3870979a895,trip,X1_LINKED_DUPLICATE_EVIDENCE,DUPLICATE,INFO,trip+receipt,trip 34c1d3870979a895 <-> receipt 5b1f9012a4e7565e (CITY_DATE),independent evidence,"REVIEW CONTEXT (CITY_DATE link, vehicle not verified, no risk points): This trip and its matching receipt BOTH repeat another trip+receipt pair (same odometer readings, same litres/price/total). This is the EARLIER pair - likely the original that was re-used.",CONTEXT
+5b1f9012a4e7565e,fuel,X1_LINKED_DUPLICATE_EVIDENCE,DUPLICATE,INFO,trip+receipt,trip 34c1d3870979a895 <-> receipt 5b1f9012a4e7565e (CITY_DATE),independent evidence,"REVIEW CONTEXT (CITY_DATE link, vehicle not verified, no risk points): This trip and its matching receipt BOTH repeat another trip+receipt pair (same odometer readings, same litres/price/total). This is the EARLIER pair - likely the original that was re-used.",CONTEXT
+4455543868794759,trip,S_BC_SHARE_VS_ROUTE_MEDIAN,STATISTICAL_OUTLIER,MEDIUM,bc_share_vs_route_median,BC share 25% vs median 0%,within normal range of route peers,Unusual share of km reported in BC vs the median of 5 trips on the same route (grande prairie -> nisku): BC share 25% vs median 0%.,DOCUMENT
+e6cf24e7354d2fe8,trip,S_DISTANCE_VS_ROUTE_MEDIAN,STATISTICAL_OUTLIER,MEDIUM,distance_vs_route_median,570 km vs median 800 km,within normal range of route peers,Unusual trip distance vs the median of 9 trips on the same route (nisku -> fort st. john): 570 km vs median 800 km.,DOCUMENT
+34de31724860105d,trip,S_FILL_L_PER_100KM,STATISTICAL_OUTLIER,MEDIUM,fill_l_per_100km,137.60,|robust z| < 3.5,Unusual fuel bought vs distance driven since the previous purchase: 3.6 typical deviations above this vehicle's normal pattern.,DOCUMENT
+4ba4e3b2937583cc,trip,S_FILL_L_PER_100KM,STATISTICAL_OUTLIER,MEDIUM,fill_l_per_100km,158.14,|robust z| < 3.5,Unusual fuel bought vs distance driven since the previous purchase: 4.5 typical deviations above this vehicle's normal pattern.,DOCUMENT
+98fbf7a496caef49,trip,S_FILL_L_PER_100KM,STATISTICAL_OUTLIER,MEDIUM,fill_l_per_100km,175.09,|robust z| < 3.5,Unusual fuel bought vs distance driven since the previous purchase: 5.2 typical deviations above this vehicle's normal pattern.,DOCUMENT
+55d38f61d3dc3723,trip,S_KM_PER_DAY,STATISTICAL_OUTLIER,MEDIUM,km_per_day,120.00,|robust z| < 3.5,Unusual km driven in one day: 3.5 typical deviations below this vehicle's normal pattern.,DOCUMENT

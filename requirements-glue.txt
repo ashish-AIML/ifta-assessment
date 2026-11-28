@@ -1,0 +1,15 @@
+# Exact versions the AWS Glue job installs (--additional-python-modules in aws/cloudformation/ifta-pipeline.yaml).
+# Use these to regenerate the bundled lake/ and lake_ocr_only/ outputs so they match what Glue produces:
+#   python -m venv .glue-env && .glue-env\Scripts\pip install -r requirements-glue.txt
+#   set PYTHONPATH=src
+#   .glue-env\Scripts\python -m ifta.pipeline --root . --ocr-source precomputed
+#   .glue-env\Scripts\python -m ifta.pipeline --root . --ocr-source precomputed --no-review --lake lake_ocr_only
+#   .glue-env\Scripts\python -m ifta.briefing --root .
+pandas==2.2.3
+numpy==1.26.4
+pyarrow==17.0.0
+scikit-learn==1.5.2
+openpyxl==3.1.5
+PyYAML==6.0.2
+Pillow==10.4.0
+pytest==8.3.3

@@ -1,0 +1,311 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  IFTA evidence pipeline - secure S3 data lake (SSE-KMS), Tesseract OCR in a container Lambda orchestrated by
+  Step Functions, Glue curation job, Glue Data Catalog + Athena for analytics. Deploy with aws/deploy.sh.
+
+Parameters:
+  ProjectName:
+    Type: String
+    Default: ifta
+    AllowedPattern: "[a-z0-9-]{3,20}"
+  ArtifactBucketName:
+    Type: String
+    Description: Bucket holding the packaged code (created by deploy.sh)
+  WheelS3Uri:
+    Type: String
+    Description: s3:// URI of the ifta python wheel (uploaded by deploy.sh)
+  ExtractorImageUri:
+    Type: String
+    Description: ECR image (repo@sha256:digest) of the Tesseract extractor Lambda (built and pushed by deploy.sh)
+  EnableObjectLock:
+    Type: String
+    AllowedValues: ["true", "false"]
+    Default: "false"
+    Description: >
+      true = raw evidence becomes WORM (cannot be deleted/overwritten for the retention period).
+      Recommended in production. Leave false while learning so you can delete the stack.
+
+Conditions:
+  UseObjectLock: !Equals [!Ref EnableObjectLock, "true"]
+
+Resources:
+  # ---------------------------------------------------------------- encryption key
+  DataKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub "${ProjectName} evidence and data lake key"
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AccountAdminsManageViaIAM
+            Effect: Allow
+            Principal: { AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root" }
+            Action: "kms:*"
+            Resource: "*"
+  DataKeyAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub "alias/${ProjectName}-data"
+      TargetKeyId: !Ref DataKey
+
+  # ---------------------------------------------------------------- buckets
+  AccessLogsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${ProjectName}-access-logs-${AWS::AccountId}-${AWS::Region}"
+      BucketEncryption:   # S3 server-access-log targets support SSE-S3 only
+        ServerSideEncryptionConfiguration: [{ ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 } }]
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+      OwnershipControls: { Rules: [{ ObjectOwnership: BucketOwnerEnforced }] }
+      LifecycleConfiguration: { Rules: [{ Id: expire-logs, Status: Enabled, ExpirationInDays: 400 }] }
+  AccessLogsBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref AccessLogsBucket
+      PolicyDocument:
+        Statement:
+          - Sid: AllowS3ServerAccessLogs
+            Effect: Allow
+            Principal: { Service: logging.s3.amazonaws.com }
+            Action: s3:PutObject
+            Resource: !Sub "${AccessLogsBucket.Arn}/*"
+            Condition: { StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId } }
+
+  RawBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${ProjectName}-raw-evidence-${AWS::AccountId}-${AWS::Region}"
+      ObjectLockEnabled: !If [UseObjectLock, true, !Ref AWS::NoValue]
+      ObjectLockConfiguration: !If
+        - UseObjectLock
+        - { ObjectLockEnabled: Enabled, Rule: { DefaultRetention: { Mode: GOVERNANCE, Years: 7 } } }
+        - !Ref AWS::NoValue
+      VersioningConfiguration: { Status: Enabled }
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: aws:kms, KMSMasterKeyID: !GetAtt DataKey.Arn }
+            BucketKeyEnabled: true          # cuts KMS request cost ~99% for many small objects
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+      OwnershipControls: { Rules: [{ ObjectOwnership: BucketOwnerEnforced }] }
+      LoggingConfiguration: { DestinationBucketName: !Ref AccessLogsBucket, LogFilePrefix: raw/ }
+      NotificationConfiguration: { EventBridgeConfiguration: { EventBridgeEnabled: true } }
+      LifecycleConfiguration:
+        Rules:
+          - Id: evidence-tiering
+            Status: Enabled
+            Transitions: [{ StorageClass: INTELLIGENT_TIERING, TransitionInDays: 30 }]
+  LakeBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${ProjectName}-data-lake-${AWS::AccountId}-${AWS::Region}"
+      VersioningConfiguration: { Status: Enabled }
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: aws:kms, KMSMasterKeyID: !GetAtt DataKey.Arn }
+            BucketKeyEnabled: true
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+      OwnershipControls: { Rules: [{ ObjectOwnership: BucketOwnerEnforced }] }
+      LoggingConfiguration: { DestinationBucketName: !Ref AccessLogsBucket, LogFilePrefix: lake/ }
+      LifecycleConfiguration:
+        Rules:
+          - { Id: bronze-tiering, Status: Enabled, Prefix: bronze/, Transitions: [{ StorageClass: INTELLIGENT_TIERING, TransitionInDays: 30 }] }
+          - { Id: history-to-glacier, Status: Enabled, Prefix: history/, Transitions: [{ StorageClass: GLACIER_IR, TransitionInDays: 90 }] }
+          - { Id: old-versions, Status: Enabled, NoncurrentVersionExpiration: { NoncurrentDays: 90 } }
+  AthenaResultsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${ProjectName}-athena-results-${AWS::AccountId}-${AWS::Region}"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: aws:kms, KMSMasterKeyID: !GetAtt DataKey.Arn }
+            BucketKeyEnabled: true
+      PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true }
+      OwnershipControls: { Rules: [{ ObjectOwnership: BucketOwnerEnforced }] }
+      LifecycleConfiguration: { Rules: [{ Id: expire-results, Status: Enabled, ExpirationInDays: 30 }] }
+
+  RawBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref RawBucket
+      PolicyDocument:
+        Statement:
+          - { Sid: DenyInsecureTransport, Effect: Deny, Principal: "*", Action: "s3:*",
+              Resource: [!GetAtt RawBucket.Arn, !Sub "${RawBucket.Arn}/*"], Condition: { Bool: { "aws:SecureTransport": "false" } } }
+  LakeBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref LakeBucket
+      PolicyDocument:
+        Statement:
+          - { Sid: DenyInsecureTransport, Effect: Deny, Principal: "*", Action: "s3:*",
+              Resource: [!GetAtt LakeBucket.Arn, !Sub "${LakeBucket.Arn}/*"], Condition: { Bool: { "aws:SecureTransport": "false" } } }
+  AthenaBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref AthenaResultsBucket
+      PolicyDocument:
+        Statement:
+          - { Sid: DenyInsecureTransport, Effect: Deny, Principal: "*", Action: "s3:*",
+              Resource: [!GetAtt AthenaResultsBucket.Arn, !Sub "${AthenaResultsBucket.Arn}/*"], Condition: { Bool: { "aws:SecureTransport": "false" } } }
+
+  # ---------------------------------------------------------------- extraction (Lambda + Step Functions)
+  ExtractorRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement: [{ Effect: Allow, Principal: { Service: lambda.amazonaws.com }, Action: sts:AssumeRole }]
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole]
+      Policies:
+        - PolicyName: least-privilege
+          PolicyDocument:
+            Statement:
+              - { Effect: Allow, Action: [s3:GetObject, s3:GetObjectVersion], Resource: !Sub "${RawBucket.Arn}/evidence/*" }
+              - { Effect: Allow, Action: [s3:PutObject], Resource: [!Sub "${LakeBucket.Arn}/bronze/*", !Sub "${LakeBucket.Arn}/manifest/*"] }
+              - { Effect: Allow, Action: [s3:GetObject], Resource: !Sub "${LakeBucket.Arn}/bronze/children/*" }
+              - { Effect: Allow, Action: [kms:Decrypt, kms:GenerateDataKey], Resource: !GetAtt DataKey.Arn }
+  ExtractorLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub "/aws/lambda/${ProjectName}-evidence-ocr", RetentionInDays: 365 }
+  ExtractorFunction:
+    Type: AWS::Lambda::Function
+    DependsOn: ExtractorLogs
+    Properties:
+      FunctionName: !Sub "${ProjectName}-evidence-ocr"   # container image: Tesseract + Poppler + ifta (Dockerfile)
+      PackageType: Image
+      Code: { ImageUri: !Ref ExtractorImageUri }
+      Role: !GetAtt ExtractorRole.Arn
+      Timeout: 900
+      MemorySize: 3008                             # more memory = more vCPU for the per-cell OCR thread pool
+      Environment: { Variables: { LAKE_BUCKET: !Ref LakeBucket } }
+
+  StatesRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement: [{ Effect: Allow, Principal: { Service: states.amazonaws.com }, Action: sts:AssumeRole }]
+      Policies:
+        - PolicyName: invoke-extractor
+          PolicyDocument:
+            Statement: [{ Effect: Allow, Action: lambda:InvokeFunction, Resource: [!GetAtt ExtractorFunction.Arn, !Sub "${ExtractorFunction.Arn}:*"] }]
+  ExtractStateMachine:
+    Type: AWS::StepFunctions::StateMachine
+    Properties:
+      StateMachineName: !Sub "${ProjectName}-extract-evidence"
+      RoleArn: !GetAtt StatesRole.Arn
+      DefinitionS3Location: ../stepfunctions/extract_evidence.asl.json
+      DefinitionSubstitutions: { ExtractorArn: !GetAtt ExtractorFunction.Arn }
+
+  EventsRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement: [{ Effect: Allow, Principal: { Service: events.amazonaws.com }, Action: sts:AssumeRole }]
+      Policies:
+        - PolicyName: start-extraction
+          PolicyDocument:
+            Statement: [{ Effect: Allow, Action: states:StartExecution, Resource: !Ref ExtractStateMachine }]
+  NewEvidenceRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: Start extraction whenever a file lands under evidence/ in the raw bucket
+      EventPattern:
+        source: [aws.s3]
+        detail-type: [Object Created]
+        detail: { bucket: { name: [!Ref RawBucket] }, object: { key: [{ prefix: evidence/ }] } }
+      Targets: [{ Id: extract, Arn: !Ref ExtractStateMachine, RoleArn: !GetAtt EventsRole.Arn }]
+
+  # ---------------------------------------------------------------- curation (Glue) + catalog + Athena
+  GlueRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement: [{ Effect: Allow, Principal: { Service: glue.amazonaws.com }, Action: sts:AssumeRole }]
+      ManagedPolicyArns: [arn:aws:iam::aws:policy/service-role/AWSGlueServiceRole]
+      Policies:
+        - PolicyName: least-privilege-data
+          PolicyDocument:
+            Statement:
+              - { Effect: Allow, Action: [s3:ListBucket], Resource: [!GetAtt RawBucket.Arn, !GetAtt LakeBucket.Arn, !Sub "arn:aws:s3:::${ArtifactBucketName}"] }
+              - { Effect: Allow, Action: [s3:GetObject], Resource: [!Sub "${RawBucket.Arn}/evidence/*", !Sub "arn:aws:s3:::${ArtifactBucketName}/*",
+                                                                     !Sub "${LakeBucket.Arn}/bronze/*", !Sub "${LakeBucket.Arn}/config/*",
+                                                                     !Sub "${LakeBucket.Arn}/reviewed/*", !Sub "${LakeBucket.Arn}/silver/*", !Sub "${LakeBucket.Arn}/gold/*"] }
+              - { Effect: Allow, Action: [s3:PutObject, s3:DeleteObject], Resource: [!Sub "${LakeBucket.Arn}/silver/*", !Sub "${LakeBucket.Arn}/gold/*",
+                                                                                     !Sub "${LakeBucket.Arn}/lineage/*", !Sub "${LakeBucket.Arn}/history/*",
+                                                                                     !Sub "${LakeBucket.Arn}/briefing/*"] }
+              - { Effect: Allow, Action: [kms:Decrypt, kms:GenerateDataKey], Resource: !GetAtt DataKey.Arn }
+              - { Effect: Allow, Action: [glue:StartCrawler], Resource: !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:crawler/${ProjectName}-lake-crawler" }
+  GlueDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput: { Name: !Sub "${ProjectName}_lake", Description: IFTA evidence curated (silver) and analytics (gold) tables }
+  CurateJob:
+    Type: AWS::Glue::Job
+    Properties:
+      Name: !Sub "${ProjectName}-curate"
+      Role: !GetAtt GlueRole.Arn
+      Command: { Name: pythonshell, PythonVersion: "3.9", ScriptLocation: ../glue/curate_job.py }
+      MaxCapacity: 1
+      MaxRetries: 0
+      Timeout: 60
+      ExecutionProperty: { MaxConcurrentRuns: 1 }
+      DefaultArguments:
+        "--extra-py-files": !Ref WheelS3Uri
+        "--additional-python-modules": "pandas==2.2.3,numpy==1.26.4,pyarrow==17.0.0,scikit-learn==1.5.2,openpyxl==3.1.5,PyYAML==6.0.2,Pillow==10.4.0"
+        "--RAW_BUCKET": !Ref RawBucket
+        "--LAKE_BUCKET": !Ref LakeBucket
+        "--CRAWLER_NAME": !Sub "${ProjectName}-lake-crawler"
+        "--HUMAN_REVIEW": "auto"
+  LakeCrawler:
+    Type: AWS::Glue::Crawler
+    Properties:
+      Name: !Sub "${ProjectName}-lake-crawler"
+      Role: !GetAtt GlueRole.Arn
+      DatabaseName: !Ref GlueDatabase
+      Targets: { S3Targets: [{ Path: !Sub "s3://${LakeBucket}/silver/" }, { Path: !Sub "s3://${LakeBucket}/gold/" }] }
+      SchemaChangePolicy: { UpdateBehavior: UPDATE_IN_DATABASE, DeleteBehavior: LOG }
+      Configuration: '{"Version":1.0,"Grouping":{"TableLevelConfiguration":3},"CrawlerOutput":{"Partitions":{"AddOrUpdateBehavior":"InheritFromTable"}}}'
+  AthenaWorkGroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: !Sub "${ProjectName}-audit"
+      State: ENABLED
+      WorkGroupConfiguration:
+        EnforceWorkGroupConfiguration: true
+        BytesScannedCutoffPerQuery: 10737418240     # 10 GB guard-rail against runaway query cost
+        PublishCloudWatchMetricsEnabled: true
+        ResultConfiguration:
+          OutputLocation: !Sub "s3://${AthenaResultsBucket}/results/"
+          EncryptionConfiguration: { EncryptionOption: SSE_KMS, KmsKey: !GetAtt DataKey.Arn }
+
+  AuditorReadOnlyPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: !Sub "${ProjectName}-auditor-read-only"
+      # Description is a replacement-only property and the policy has a fixed name: never edit it on a live stack
+      Description: Attach to auditor users/roles - query curated data in Athena, view source evidence, no write access.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - { Effect: Allow, Action: [athena:StartQueryExecution, athena:GetQueryExecution, athena:GetQueryResults, athena:StopQueryExecution, athena:GetWorkGroup],
+              Resource: !Sub "arn:aws:athena:${AWS::Region}:${AWS::AccountId}:workgroup/${AthenaWorkGroup}" }
+          - { Effect: Allow, Action: [glue:GetDatabase, glue:GetDatabases, glue:GetTable, glue:GetTables, glue:GetPartitions],
+              Resource: [!Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:catalog", !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:database/${GlueDatabase}",
+                         !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:table/${GlueDatabase}/*"] }
+          - { Effect: Allow, Action: [s3:GetObject], Resource: [!Sub "${LakeBucket.Arn}/silver/*", !Sub "${LakeBucket.Arn}/gold/*", !Sub "${RawBucket.Arn}/evidence/*",
+                                                                 !Sub "${LakeBucket.Arn}/briefing/*", !Sub "${LakeBucket.Arn}/history/run_id=*/briefing/*"] }
+          - { Effect: Allow, Action: [s3:ListBucket, s3:GetBucketLocation], Resource: [!GetAtt LakeBucket.Arn, !GetAtt RawBucket.Arn, !GetAtt AthenaResultsBucket.Arn] }
+          - { Effect: Allow, Action: [s3:PutObject, s3:GetObject], Resource: !Sub "${AthenaResultsBucket.Arn}/results/*" }
+          - { Effect: Allow, Action: [kms:Decrypt, kms:GenerateDataKey], Resource: !GetAtt DataKey.Arn }
+
+Outputs:
+  RawBucket: { Value: !Ref RawBucket, Description: "Upload evidence files to s3://<this>/evidence/" }
+  LakeBucket: { Value: !Ref LakeBucket }
+  AthenaResultsBucket: { Value: !Ref AthenaResultsBucket }
+  StateMachineArn: { Value: !Ref ExtractStateMachine }
+  CurateJobName: { Value: !Ref CurateJob }
+  CrawlerName: { Value: !Ref LakeCrawler }
+  GlueDatabaseName: { Value: !Ref GlueDatabase }
+  AthenaWorkGroup: { Value: !Ref AthenaWorkGroup }
+  KmsKeyArn: { Value: !GetAtt DataKey.Arn }

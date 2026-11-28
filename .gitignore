@@ -1,0 +1,39 @@
+# local environments
+.venv/
+.glue-env/
+venv/
+
+# Python / test caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# build output (deploy.sh)
+build/
+dist/
+aws/cloudformation/packaged.yaml
+
+# editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# evidence documents are not published: originals, reviewer transcriptions, and the copies/derivatives the
+# pipeline writes (raw copies, receipt images, log pages, OCR transcriptions, spreadsheet dump).
+# data/reference (thresholds, route distances) and the silver/gold results stay in the repo.
+data/raw/*
+!data/raw/README.md
+data/reviewed/*
+!data/reviewed/README.md
+lake/raw/
+lake/bronze/
+lake_ocr_only/raw/
+lake_ocr_only/bronze/
+
+# never commit credentials
+.env
+*.pem
+.aws/

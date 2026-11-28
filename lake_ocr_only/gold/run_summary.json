@@ -1,0 +1,69 @@
+{
+  "run_id": "20261127T221414Z-ea217a",
+  "pipeline_version": "1.0.0",
+  "finished_utc": "2026-11-27T22:14:15+00:00",
+  "ocr_source": "precomputed",
+  "human_review": false,
+  "records": {
+    "trips": 155,
+    "trips_excl_duplicate_scan": 138,
+    "fuel_records": 14,
+    "fields": 2910
+  },
+  "ocr_vs_review": {
+    "fields_with_machine_and_review_value": 0,
+    "numeric_cells_scanned_log_agreement": null
+  },
+  "dq_flags_by_category": {
+    "CONFLICT": 7,
+    "DUPLICATE": 19,
+    "EXTRACTION": 27,
+    "IMPLAUSIBLE_FUEL": 8,
+    "INCONSISTENT_DISTANCE": 36,
+    "MISSING": 65,
+    "STATISTICAL_OUTLIER": 5
+  },
+  "dq_flags_by_origin": {
+    "CONTEXT": 3,
+    "DOCUMENT": 99,
+    "EXTRACTION": 65
+  },
+  "risk_tiers": {
+    "LOW": 129,
+    "MEDIUM": 22,
+    "HIGH": 1
+  },
+  "fuel_trip_links": {
+    "by_match_type": {
+      "NO_DATE": 9,
+      "WEAK_DATE_ONLY": 5
+    },
+    "linked": 5,
+    "vehicle_identity_confirmed": 0,
+    "linked_receipts_missing_litres": 2,
+    "linked_receipts_missing_cost": 1
+  },
+  "confidence_bands": {
+    "trips": {
+      "HIGH": 73,
+      "MEDIUM": 67,
+      "LOW": 15
+    },
+    "fuel": {
+      "LOW": 12,
+      "MEDIUM": 2
+    }
+  },
+  "scanned_log": {
+    "km": 99310.0,
+    "logged_fuel_l": 53660.0,
+    "l_per_100km": 54.03,
+    "receipt_supported_l": 0.0,
+    "logged_l_without_matching_receipt": 53660.0,
+    "bc_km_share": 0.281,
+    "bc_fuel_share": 0.184,
+    "excess_l_vs_benchmark_sensitivity": 13936,
+    "benchmark_l_per_100km": 40,
+    "duplicate_scan_rows_excluded": 17
+  }
+}

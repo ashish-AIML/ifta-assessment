@@ -1,0 +1,20 @@
+city_a,city_b,approx_road_km,note
+brandon,saskatoon,600,approximate - analyst entered; validate with Amazon Location Service CalculateRoute
+winnipeg,brandon,215,approximate
+edmonton,kelowna,900,approximate (via Calgary or Jasper)
+langley,burnaby,25,approximate
+brandon,barrie,2250,approximate
+willowdale,caledon,50,approximate
+kelowna,langley,385,approximate
+red deer,regina,770,approximate
+regina,winnipeg,572,approximate
+barrie,willowdale,85,approximate
+thunder bay,kingston,1560,approximate
+red deer,edmonton,150,approximate
+sudbury,thunder bay,1000,approximate
+thunder bay,brandon,915,approximate
+brandon,prince albert,700,approximate
+prince albert,edmonton,560,approximate
+caledon,red deer,3300,approximate
+brooks,edmonton,470,approximate
+consort,kamloops,990,approximate

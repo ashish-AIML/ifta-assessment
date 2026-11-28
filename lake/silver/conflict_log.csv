@@ -1,0 +1,3 @@
+trip_id,field,source_ref,values_in_conflict,evidence,rule,chosen_value,outcome,confidence
+ac0bb18cad35cf43,trip_date,commercial_driving_log_ifta_odo!A4:F4,"raw '03-06-2016' -> 2016-06-03, 2016-03-06",Petro-Canada edmonton 2016-06-03 (word/media/image11.jpeg),SOURCE_RANK: pos_receipt(1) > driver_entry(3),2016-06-03,resolved_by_receipt,0.85
+6dd1042dce241f6c,trip_date,commercial_driving_log_ifta_odo!A21:F21,"raw '10-08-2022' -> 2022-08-10, 2022-10-08",UFA Hanna hanna 2022-08-10 (word/media/image1.png),SOURCE_RANK: pos_receipt(1) > driver_entry(3),2022-08-10,resolved_by_receipt_date_only,0.7

@@ -1,0 +1,62 @@
+{
+  "Comment": "IFTA evidence extraction: one execution per uploaded file. Tesseract OCR in the extractor Lambda; writes OCR JSON to the bronze layer.",
+  "StartAt": "Register",
+  "States": {
+    "Register": {
+      "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke", "OutputPath": "$.Payload",
+      "Parameters": {"FunctionName": "${ExtractorArn}", "Payload": {
+        "action": "register", "bucket.$": "$.detail.bucket.name", "key.$": "$.detail.object.key"}},
+      "Retry": [{"ErrorEquals": ["States.ALL"], "IntervalSeconds": 2, "MaxAttempts": 3, "BackoffRate": 2}],
+      "Next": "RouteByType"
+    },
+    "RouteByType": {
+      "Type": "Choice",
+      "Choices": [
+        {"Variable": "$.doc_type", "StringEquals": "fuel_receipt_bundle", "Next": "ExplodeDocx"},
+        {"Variable": "$.doc_type", "StringEquals": "scanned_distance_log", "Next": "ExplodePdf"},
+        {"Variable": "$.doc_type", "StringEquals": "spreadsheet_distance_log", "Next": "NativeFileNoOCR"}
+      ],
+      "Default": "Unsupported"
+    },
+    "ExplodeDocx": {
+      "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke", "ResultSelector": {"children.$": "$.Payload.children"},
+      "Parameters": {"FunctionName": "${ExtractorArn}", "Payload": {"action": "explode_docx", "bucket.$": "$.bucket", "key.$": "$.key"}},
+      "Retry": [{"ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+                 "IntervalSeconds": 2, "MaxAttempts": 4, "BackoffRate": 2}],
+      "Next": "OcrEachReceipt"
+    },
+    "OcrEachReceipt": {
+      "Type": "Map", "ItemsPath": "$.children", "MaxConcurrency": 5,
+      "Iterator": {"StartAt": "OcrReceipt", "States": {"OcrReceipt": {
+        "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke", "OutputPath": "$.Payload",
+        "Parameters": {"FunctionName": "${ExtractorArn}", "Payload": {
+          "action": "ocr_receipt", "bucket.$": "$.bucket", "key.$": "$.key", "position.$": "$.position"}},
+        "Retry": [{"ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+                   "IntervalSeconds": 2, "MaxAttempts": 6, "BackoffRate": 2}],
+        "End": true}}},
+      "Next": "Done"
+    },
+    "ExplodePdf": {
+      "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke", "ResultSelector": {"children.$": "$.Payload.children"},
+      "Parameters": {"FunctionName": "${ExtractorArn}", "Payload": {"action": "explode_pdf", "bucket.$": "$.bucket", "key.$": "$.key"}},
+      "Retry": [{"ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+                 "IntervalSeconds": 2, "MaxAttempts": 4, "BackoffRate": 2}],
+      "Next": "OcrEachLogPage"
+    },
+    "OcrEachLogPage": {
+      "Type": "Map", "ItemsPath": "$.children", "MaxConcurrency": 4,
+      "Comment": "One Lambda per page; each page OCRs every table cell with a thread pool.",
+      "Iterator": {"StartAt": "OcrLogPage", "States": {"OcrLogPage": {
+        "Type": "Task", "Resource": "arn:aws:states:::lambda:invoke", "OutputPath": "$.Payload",
+        "Parameters": {"FunctionName": "${ExtractorArn}", "Payload": {
+          "action": "ocr_log_page", "bucket.$": "$.bucket", "key.$": "$.key", "position.$": "$.position"}},
+        "Retry": [{"ErrorEquals": ["Lambda.ServiceException", "Lambda.AWSLambdaException", "Lambda.SdkClientException", "Lambda.TooManyRequestsException"],
+                   "IntervalSeconds": 2, "MaxAttempts": 6, "BackoffRate": 2}],
+        "End": true}}},
+      "Next": "Done"
+    },
+    "NativeFileNoOCR": {"Type": "Pass", "Comment": "Spreadsheets are parsed directly by the curate job (cell values AND formulas).", "Next": "Done"},
+    "Unsupported": {"Type": "Fail", "Error": "UnsupportedFileType", "Cause": "Only .docx, .pdf and .xlsx are handled in this version"},
+    "Done": {"Type": "Succeed"}
+  }
+}

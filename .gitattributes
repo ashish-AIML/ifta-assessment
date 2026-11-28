@@ -1,0 +1,13 @@
+# Normalise text files; shell scripts and the Dockerfile must keep LF endings or bash/Docker fail on them
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+
+# binary evidence and outputs: never touch line endings
+*.parquet binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+*.xlsx binary

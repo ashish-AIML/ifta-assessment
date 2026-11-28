@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" font-family="Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#52514e"/></marker>
+    <style>
+      .t{font-size:15px;font-weight:700;fill:#0b0b0b}
+      .s{font-size:12px;fill:#52514e}
+      .h{font-size:13px;font-weight:700;fill:#52514e;letter-spacing:.06em}
+      .box{fill:#ffffff;stroke:#c9c8c3;stroke-width:1.2;rx:10}
+      .ln{stroke:#52514e;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .dash{stroke:#9b9a95;stroke-width:1.3;fill:none;stroke-dasharray:5 4;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1400" height="860" fill="#fcfcfb"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#0b0b0b">IFTA evidence pipeline on AWS (as deployed; dashed = option)</text>
+  <text x="40" y="68" class="s">Every arrow keeps lineage: source sha256 + S3 version id → extraction JSON → curated record → feature → risk score.  All data at rest: SSE-KMS (customer key); in transit: TLS-only bucket policies.</text>
+
+  <!-- zones -->
+  <rect x="30" y="95" width="250" height="560" fill="#f1f6fd" rx="14"/><text x="48" y="122" class="h">1 · INGEST</text>
+  <rect x="300" y="95" width="400" height="560" fill="#fdf3ee" rx="14"/><text x="318" y="122" class="h">2 · EXTRACT  (bronze)</text>
+  <rect x="720" y="95" width="320" height="560" fill="#eef8f3" rx="14"/><text x="738" y="122" class="h">3 · CURATE + SCORE (silver / gold)</text>
+  <rect x="1060" y="95" width="310" height="560" fill="#f3f1fc" rx="14"/><text x="1078" y="122" class="h">4 · ANALYSE + AUDIT</text>
+
+  <!-- ingest -->
+  <rect class="box" x="50" y="145" width="210" height="80"/><text x="64" y="172" class="t">Evidence files</text><text x="64" y="192" class="s">receipts .docx/.jpg, scanned .pdf,</text><text x="64" y="208" class="s">.xlsx, telematics exports</text>
+  <rect class="box" x="50" y="255" width="210" height="110"/><text x="64" y="282" class="t">S3 raw-evidence</text><text x="64" y="302" class="s">evidence/ prefix · versioned</text><text x="64" y="318" class="s">SSE-KMS + Bucket Key</text><text x="64" y="334" class="s">Object Lock (WORM) option</text><text x="64" y="350" class="s">access logging</text>
+  <rect class="box" x="50" y="395" width="210" height="70"/><text x="64" y="422" class="t">Amazon EventBridge</text><text x="64" y="442" class="s">"Object Created" rule</text>
+  <rect class="box" x="50" y="495" width="210" height="80"/><text x="64" y="522" class="t">AWS KMS key</text><text x="64" y="542" class="s">rotation on · one key policy</text><text x="64" y="558" class="s">for all buckets + Athena</text>
+  <path class="ln" d="M155 225 V255"/><path class="ln" d="M155 365 V395"/>
+
+  <!-- extract -->
+  <rect class="box" x="320" y="145" width="360" height="90"/><text x="336" y="172" class="t">AWS Step Functions — extract-evidence</text><text x="336" y="192" class="s">register (sha256, version) → route by type → explode</text><text x="336" y="208" class="s">→ Map: one OCR task per image/page → retries</text>
+  <rect class="box" x="320" y="255" width="170" height="90"/><text x="334" y="282" class="t">Lambda (container)</text><text x="334" y="302" class="s">evidence-ocr</text><text x="334" y="318" class="s">Tesseract + Poppler;</text><text x="334" y="334" class="s">explodes .docx / .pdf</text>
+  <rect class="box" x="510" y="255" width="170" height="90" stroke-dasharray="6 4"/><text x="524" y="282" class="t">Amazon Textract</text><text x="524" y="302" class="s">OPTION (not deployed):</text><text x="524" y="318" class="s">AnalyzeExpense / TABLES</text><text x="524" y="334" class="s">via textract_adapter.py</text>
+  <rect class="box" x="320" y="375" width="360" height="90"/><text x="336" y="402" class="t">S3 data-lake · bronze/</text><text x="336" y="422" class="s">OCR JSON per page/receipt, child images,</text><text x="336" y="438" class="s">manifest/&lt;sha256&gt;.json  (immutable extraction record)</text>
+  <rect class="box" x="320" y="495" width="360" height="90"/><text x="336" y="522" class="t">Human review → reviewed/</text><text x="336" y="542" class="s">deployed: reviewer files uploaded to reviewed/</text><text x="336" y="558" class="s">option: Amazon A2I loop for low-confidence fields</text>
+  <path class="ln" d="M260 430 C290 430 290 190 320 190"/>
+  <path class="ln" d="M405 235 V255"/><path class="dash" d="M490 300 H510"/>
+  <path class="ln" d="M500 345 V375"/><path class="dash" d="M500 465 V495"/>
+
+  <!-- curate -->
+  <rect class="box" x="740" y="145" width="280" height="120"/><text x="756" y="172" class="t">AWS Glue job  ifta-curate</text><text x="756" y="192" class="s">same Python package as local run:</text><text x="756" y="208" class="s">normalise · confidence scoring ·</text><text x="756" y="224" class="s">conflict rules · DQ flags · features ·</text><text x="756" y="240" class="s">rules + stats + Isolation Forest</text>
+  <rect class="box" x="740" y="290" width="280" height="110"/><text x="756" y="317" class="t">S3 · silver/  (Parquet)</text><text x="756" y="337" class="s">trips · trip_jurisdiction · fuel_purchases</text><text x="756" y="353" class="s">extraction_fields (field-level lineage)</text><text x="756" y="369" class="s">dq_flags · conflict_log · fuel_trip_links</text><text x="756" y="385" class="s">partitioned by source_system</text>
+  <rect class="box" x="740" y="420" width="280" height="95"/><text x="756" y="447" class="t">S3 · gold/  (Parquet)</text><text x="756" y="467" class="s">trip_features · jurisdiction_month ·</text><text x="756" y="483" class="s">trends · risk_scores (ML-ready)</text><text x="756" y="499" class="s">lineage/ · history/run_id=…</text>
+  <rect class="box" x="740" y="535" width="280" height="70"/><text x="756" y="562" class="t">Glue Data Catalog + crawler</text><text x="756" y="582" class="s">tables for Athena / SageMaker</text>
+  <path class="ln" d="M680 420 C710 420 710 205 740 205"/><path class="dash" d="M680 540 C715 540 715 230 740 230"/>
+  <path class="ln" d="M880 265 V290"/><path class="ln" d="M880 400 V420"/><path class="ln" d="M880 515 V535"/>
+
+  <!-- analyse -->
+  <rect class="box" x="1080" y="145" width="270" height="85"/><text x="1096" y="172" class="t">Amazon Athena (workgroup)</text><text x="1096" y="192" class="s">SQL for auditors; KMS-encrypted results;</text><text x="1096" y="208" class="s">10 GB per-query scan guard-rail</text>
+  <rect class="box" x="1080" y="250" width="270" height="85" stroke-dasharray="6 4"/><text x="1096" y="277" class="t">Amazon QuickSight (option)</text><text x="1096" y="297" class="s">executive dashboard, drill to</text><text x="1096" y="313" class="s">record → field → source image</text>
+  <rect class="box" x="1080" y="355" width="270" height="100" stroke-dasharray="6 4"/><text x="1096" y="382" class="t">SageMaker + MLflow (option)</text><text x="1096" y="402" class="s">notebooks, model experiments,</text><text x="1096" y="418" class="s">versioned anomaly models,</text><text x="1096" y="434" class="s">feedback labels from audits</text>
+  <rect class="box" x="1080" y="475" width="270" height="130"/><text x="1096" y="502" class="t">Governance</text><text x="1096" y="522" class="s">IAM least-privilege roles per step</text><text x="1096" y="538" class="s">auditor read-only managed policy</text><text x="1096" y="554" class="s">CloudTrail (incl. S3 data events)</text><text x="1096" y="570" class="s">Lake Formation column/row access</text><text x="1096" y="586" class="s">(phase 2)</text>
+  <path class="ln" d="M1020 570 C1050 570 1050 190 1080 190"/><path class="dash" d="M1215 230 V250"/><path class="dash" d="M1215 335 V355"/>
+
+  <!-- legend / layers -->
+  <rect x="30" y="680" width="1340" height="150" fill="#ffffff" stroke="#e4e3df" rx="12"/>
+  <text x="50" y="708" class="h">STORAGE LAYERS  (one bucket, prefixes per layer; Parquet + snappy; Intelligent-Tiering / Glacier IR lifecycle)</text>
+  <text x="50" y="736" class="s"><tspan font-weight="700" fill="#0b0b0b">raw</tspan>   original file, never modified (versioned, optional WORM) — the legal evidence</text>
+  <text x="50" y="758" class="s"><tspan font-weight="700" fill="#0b0b0b">bronze</tspan>   machine output exactly as returned (OCR JSON, cell values+formulas) — proves what the machine read</text>
+  <text x="50" y="780" class="s"><tspan font-weight="700" fill="#0b0b0b">silver</tspan>   typed, normalised records with field-level confidence, value_source, DQ flags — nothing silently corrected</text>
+  <text x="50" y="802" class="s"><tspan font-weight="700" fill="#0b0b0b">gold</tspan>   features, jurisdiction-month aggregates, explainable risk scores — analytics- and ML-ready</text>
+  <text x="760" y="736" class="s">───►  automated flow</text>
+  <text x="760" y="758" class="s">- - ►  option / human-in-the-loop (not in the deployed flow)</text>
+  <text x="760" y="780" class="s">Demo: us-east-2 · production target: ca-central-1 (Protected A)</text>
+  <text x="760" y="802" class="s">Everything deployed by one CloudFormation template (aws/deploy.sh)</text>
+</svg>

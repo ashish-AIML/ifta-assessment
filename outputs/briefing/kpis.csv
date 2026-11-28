@@ -1,0 +1,2 @@
+scanned_km,scanned_fuel_l,l_per_100km,receipt_supported_l,logged_l_without_matching_receipt,excess_l_at_40,records_scored,high,medium,low,fuel_records,gasoline_records,dup_page_rows_excluded,ocr_numeric_agreement_pct,receipt_field_agreement_pct,run_id
+100110.0,53834.0,53.8,0.0,53834.0,13790,155,3,16,136,17,11,17,99.4,32.8,20261127T221411Z-d90424
